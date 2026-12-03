@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A192B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>BARILOCHE 21 · Marcador</title>
+<title>Marcador 21 · Asistente arbitral</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="../image%20(10).png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
 <style>
 :root{color-scheme:dark;--bg:#081625;--surface:#10243a;--surface2:#172f49;--line:#29435d;--cream:#f5f1e8;--muted:#a7b6c6;--orange:#ff8126;--orange2:#ffac65;--red:#d85b52;--green:#6fba83}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0d2034,#081625 65%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
@@ -19,23 +19,19 @@ main{max-width:620px;margin:auto;padding:16px 14px 34px}.screen{display:none}.sc
 </style>
 </head>
 <body>
-<header><div class="brand">BARILOCHE <b>21</b></div><div class="small" id="connection">CONECTANDO…</div></header>
+<header><div class="brand">MARCADOR <b>21</b></div><div class="small">MODO ÁRBITRO · INDEPENDIENTE</div></header>
 <main>
-<section id="loginScreen" class="screen active">
- <div class="login-brand"><div class="heading">MARCADOR <span style="color:var(--orange)">21</span></div><p class="sub">Control de partido y asistente arbitral</p></div>
+<section id="setupScreen" class="screen active">
+ <div class="login-brand"><div class="heading">NUEVO <span style="color:var(--orange)">PARTIDO</span></div><p class="sub">Marcador y asistente arbitral para cualquier partido de 21.</p></div>
  <div class="panel">
-  <div class="field"><label>EMAIL DE ORGANIZACIÓN</label><input id="email" type="email" autocomplete="username"></div>
-  <div class="field"><label>CONTRASEÑA</label><input id="password" type="password" autocomplete="current-password"></div>
-  <button class="btn full" id="loginBtn">INGRESAR</button><p class="hint" id="loginMessage">Ingresá con la misma cuenta administradora de BARILOCHE 21.</p>
+  <div class="field"><label>LOCAL</label><input id="localName" type="text" maxlength="32" placeholder="Nombre del jugador local" autocomplete="off"></div>
+  <div class="field"><label>VISITANTE</label><input id="visitorName" type="text" maxlength="32" placeholder="Nombre del jugador visitante" autocomplete="off"></div>
+  <button class="btn full" id="startBtn">INICIAR PARTIDO</button>
+  <p class="hint">No se conecta a ningún torneo ni publica resultados.</p>
  </div>
 </section>
-<section id="selectScreen" class="screen">
- <div class="topline"><div><div class="small">PANEL DEL ÁRBITRO</div><div class="heading">PARTIDOS</div></div><button class="btn secondary" id="logoutBtn">SALIR</button></div>
- <p class="sub">Elegí un partido pendiente para iniciar el control del marcador.</p>
- <div id="matchList" class="panel">Cargando partidos…</div>
-</section>
 <section id="gameScreen" class="screen">
- <div class="topline"><button class="btn secondary" id="backBtn">← PARTIDOS</button><span class="pill" id="matchLabel">GRUPO A</span></div>
+ <div class="topline"><button class="btn secondary" id="backBtn">← INICIO</button><span class="pill">PARTIDO LIBRE</span></div>
  <div class="score-grid panel">
   <div class="score-card" id="card0"><div class="player-name" id="name0">JUGADOR A</div><div class="score" id="score0">0</div><div class="small">PUNTOS</div></div>
   <div class="score-card" id="card1"><div class="player-name" id="name1">JUGADOR B</div><div class="score" id="score1">0</div><div class="small">PUNTOS</div></div>
@@ -53,42 +49,40 @@ main{max-width:620px;margin:auto;padding:16px 14px 34px}.screen{display:none}.sc
  <div id="subActions" class="panel hidden"></div>
  <div class="section-label">REGISTRO DEL PARTIDO</div><div class="panel history" id="history"><p class="sub">Todavía no hay acciones.</p></div>
  <div class="footer-actions"><button class="btn secondary" id="undoBtn" disabled>DESHACER</button><button class="btn danger" id="finishBtn">FINALIZAR</button></div>
- <p class="hint">El marcador se conserva en este celular mientras el partido está en curso. El resultado público se actualiza al finalizar y guardar.</p>
+ <p class="hint">Partido independiente. El resultado no se envía ni se publica en ninguna página.</p>
 </section>
 <section id="finishScreen" class="screen">
  <div class="login-brand"><div class="heading">PARTIDO <span style="color:var(--orange)">FINALIZADO</span></div><p class="sub">Revisá el resultado antes de publicarlo.</p></div>
  <div class="panel" id="finalSummary"></div>
- <button class="btn full" id="confirmFinishBtn">CONFIRMAR Y GUARDAR RESULTADO</button>
+ <button class="btn full" id="confirmFinishBtn">CERRAR PARTIDO</button>
  <button class="btn secondary full" id="resumeBtn" style="margin-top:9px">VOLVER AL MARCADOR</button>
 </section>
 </main>
 <script>
-const SUPABASE_URL="https://sxmkxeuzdldfpulyoehm.supabase.co";
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN4bWt4ZXV6ZGxkZnB1bHlvZWhtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDE5NjYsImV4cCI6MjEwOTcxNzk2Nn0.IHaJjb5H16G3Wr1FHhulcRl25gLwwz9SfO3CiErREk8";
-const ADMIN_UID="6ff408a6-e29f-4b4f-8d3e-d9978a93938f";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let user=null,players=[],matches=[],game=null,history=[],undoStack=[],pendingWinner=null;
-const STORE="bariloche21-live-game-v1";
+let game=null,history=[],undoStack=[],pendingWinner=null;
+const STORE="marcador21-independent-game-v1";
 function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function player(id){return players.find(p=>p.id===id)}
-function pname(i){return player(game.ids[i])?.name||"Jugador "+(i+1)}
+function pname(i){return game.names[i]||(i===0?"LOCAL":"VISITANTE")}
 function announce(title,body,type=""){const box=$("refNotice");box.className="notice "+type; $("refText").innerHTML="<strong>"+esc(title)+"</strong><br>"+esc(body); if(type==="warning"&&navigator.vibrate)navigator.vibrate([180,80,180]);}
 function say(text){try{if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-AR";u.rate=.92;speechSynthesis.speak(u)}}catch(e){}}
-function persist(){localStorage.setItem(STORE,JSON.stringify({matchId:game.match.id,game,history,undoStack}))}
+function persist(){localStorage.setItem(STORE,JSON.stringify({game,history,undoStack}))}
 function snapshot(){undoStack.push(JSON.stringify({game,history}));if(undoStack.length>50)undoStack.shift()}
 function log(text){history.unshift({text,score:game.scores.join(" - ")});persist()}
 function setTurn(i,first=false){game.turn=i;game.streak=0;game.position="fixed";game.shotValue=1;game.pendingRebound=false;game.reboundShooter=null;game.rebounder=null;if(!first)announce("CAMBIO DE POSESIÓN",pname(i)+" reinicia desde el punto fijo. Su lanzamiento vale 1 punto.");}
 function matchPointCheck(){for(let i=0;i<2;i++){if(game.scores[i]===20){const msg=pname(i)+" está en MATCH POINT. Debe llegar exactamente a 21. El próximo lanzamiento conserva el valor que corresponda según la secuencia reglamentaria; si supera 21, baja a 15 y pierde la posesión.";announce("MATCH POINT",msg,"warning");say("Match point para "+pname(i)+". Debe llegar exactamente a veintiuno. Se mantiene el valor reglamentario del lanzamiento.");return}}}
 function gloryEligible(i){const opponent=1-i;return !game.gloryUsed[i]&&game.scores[opponent]>=15&&game.scores[opponent]-game.scores[i]>=10}
 function update(){if(!game)return;$("name0").textContent=pname(0);$("name1").textContent=pname(1);$("score0").textContent=game.scores[0];$("score1").textContent=game.scores[1];$("card0").classList.toggle("active-turn",game.turn===0);$("card1").classList.toggle("active-turn",game.turn===1);$("turnTitle").textContent="TURNO: "+pname(game.turn).toUpperCase();$("turnDetail").textContent="Posición: "+(game.position==="fixed"?"punto fijo":game.position==="rebound"?"lugar exacto de captura":"1,5 m detrás del punto fijo")+" · Valor: "+game.shotValue+" punto(s)";$("madeValue").textContent="+"+game.shotValue+" punto(s)";$("gloryBtn").disabled=!gloryEligible(game.turn);$("reboundBtn").disabled=game.position!=="rebound";$("undoBtn").disabled=!undoStack.length;$("history").innerHTML=history.length?history.map(h=>'<div class="history-row"><span>'+esc(h.text)+'</span><span>'+esc(h.score)+'</span></div>').join(""):'<p class="sub">Todavía no hay acciones.</p>';persist();}
-function startMatch(m){const saved=JSON.parse(localStorage.getItem(STORE)||"null");if(saved&&saved.matchId===m.id&&confirm("Hay un partido en curso guardado en este celular. ¿Querés retomarlo?")){game=saved.game;history=saved.history||[];undoStack=saved.undoStack||[]}else{game={match:m,ids:[m.player1_id,m.player2_id],scores:[0,0],turn:Math.random()<.5?0:1,streak:0,position:"fixed",shotValue:1,pendingRebound:false,reboundShooter:null,rebounder:null,gloryUsed:[false,false],finished:false};history=[];undoStack=[];announce("INICIO DEL PARTIDO",pname(game.turn)+" comienza desde el punto fijo con un lanzamiento de 1 punto.");log("Inicio · comienza "+pname(game.turn));} $("matchLabel").textContent=m.stage==="group"?"GRUPO "+m.group_name:m.stage==="final"?"FINAL":"SEMIFINAL";screen("gameScreen");update();if(game.scores.some(s=>s===20))matchPointCheck();}
-async function loadMatches(){const [p,m]=await Promise.all([db.from("players").select("id,name,group_name,active").eq("active",true),db.from("matches").select("*").neq("status","played").order("match_number")]);if(p.error)throw p.error;if(m.error)throw m.error;players=p.data||[];matches=m.data||[];$("connection").textContent="CONECTADO";$("matchList").innerHTML=matches.length?matches.map(m=>'<button class="match-option" data-id="'+esc(m.id)+'"><strong>'+esc(m.stage==="group"?"GRUPO "+m.group_name:m.stage==="final"?"FINAL":"SEMIFINAL "+m.match_number)+'</strong>'+esc(player(m.player1_id)?.name||"Jugador")+' vs. '+esc(player(m.player2_id)?.name||"Jugador")+'</button>').join(""):'<p class="sub">No hay partidos pendientes.</p>';document.querySelectorAll(".match-option").forEach(b=>b.addEventListener("click",()=>startMatch(matches.find(m=>m.id===b.dataset.id))));}
-async function login(){ $("loginMessage").textContent="Ingresando…";const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMessage").textContent=error.message;return}user=data.user;if(user.id!==ADMIN_UID){await db.auth.signOut();user=null;$("loginMessage").textContent="Esta cuenta no tiene permisos de organización.";return}await loadMatches();screen("selectScreen");}
-$("loginBtn").addEventListener("click",login);$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
-$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();user=null;screen("loginScreen")});
-$("backBtn").addEventListener("click",()=>{if(confirm("¿Salir del partido? El avance queda guardado en este celular.")){loadMatches().then(()=>screen("selectScreen"))}});
+function startMatch(){
+ const local=$("localName").value.trim()||"LOCAL";
+ const visitor=$("visitorName").value.trim()||"VISITANTE";
+ game={names:[local,visitor],scores:[0,0],turn:0,streak:0,position:"fixed",shotValue:1,pendingRebound:false,reboundShooter:null,rebounder:null,gloryUsed:[false,false],finished:false};
+ history=[];undoStack=[];pendingWinner=null;
+ announce("INICIO DEL PARTIDO",pname(0)+" comienza desde el punto fijo con un lanzamiento de 1 punto.");
+ log("Inicio · comienza "+pname(0));screen("gameScreen");update();
+}
+$("startBtn").addEventListener("click",startMatch);
 function afterAction(){if(game.scores.some(s=>s===21)){const w=game.scores[0]===21?0:1;game.finished=true;pendingWinner=w;announce("PARTIDO TERMINADO",pname(w)+" llegó exactamente a 21 puntos y ganó.","success");say("Partido terminado. Ganador "+pname(w));}else matchPointCheck();update();}
 function addScore(i,points,label){const next=game.scores[i]+points;if(next===21){game.scores[i]=21;log(pname(i)+": "+label+" (+"+points+")");afterAction();return}if(next>21){game.scores[i]=15;log(pname(i)+": superó 21, baja a 15 y pierde la posesión");setTurn(1-i);announce("PUNTUACIÓN SUPERADA",pname(i)+" superó los 21 puntos. Su marcador baja a 15 y pierde la posesión.");afterAction();return}game.scores[i]=Math.max(0,next);log(pname(i)+": "+label+" (+"+points+")");afterAction();}
 $("madeBtn").addEventListener("click",()=>{if(game.pendingRebound)return; snapshot();const i=game.turn;const value=game.shotValue;addScore(i,value,"Acierto");if(!game.finished){game.streak++;game.position="back";game.shotValue=2;update();}});
@@ -97,11 +91,21 @@ $("airballBtn").addEventListener("click",()=>{snapshot();const i=game.turn;game.
 $("reboundBtn").addEventListener("click",()=>{if(game.position!=="rebound"){announce("ACCIÓN NO DISPONIBLE","La captura de rebote se registra después de un tiro que tocó el aro y falló.","warning");return}snapshot();const i=game.turn;game.position="fixed";game.shotValue=1;game.streak=0;announce("TIRO DE REBOTE",pname(i)+" lanza desde el lugar exacto de captura. El lanzamiento vale 1 punto.");$("subActions").classList.remove("hidden");$("subActions").innerHTML='<strong>RESULTADO DEL TIRO DE REBOTE</strong><button class="btn full" id="reboundMade">CONVIRTIÓ · +1</button><button class="btn secondary full" id="reboundMiss">FALLÓ · POSESIÓN RIVAL</button><button class="btn secondary full" id="reboundAir">AIRBALL · −2 Y POSESIÓN RIVAL</button>'; $("reboundMade").onclick=()=>{$("subActions").classList.add("hidden");addScore(i,1,"Tiro de rebote");if(!game.finished){game.turn=i;game.position="fixed";game.shotValue=2;game.streak=1;update()}};$("reboundMiss").onclick=()=>{$("subActions").classList.add("hidden");setTurn(1-i);log("Tiro de rebote fallado · "+pname(game.turn)+" reinicia por 1");announce("REBOTE FALLADO","El rival toma la posesión y reinicia desde el punto fijo por 1 punto.");update()};$("reboundAir").onclick=()=>{$("subActions").classList.add("hidden");game.scores[i]=Math.max(0,game.scores[i]-2);setTurn(1-i);log("Airball en tiro de rebote · −2");announce("AIRBALL EN REBOTE","Resta 2 puntos (mínimo 0) y el rival reinicia desde el punto fijo por 1.");afterAction()};});
 $("gloryBtn").addEventListener("click",()=>{const i=game.turn;if(!gloryEligible(i)){announce("GLORIA TOTAL NO DISPONIBLE","No se cumplen las condiciones o el jugador ya utilizó su intento.","warning");return}snapshot();game.gloryUsed[i]=true;$("subActions").classList.remove("hidden");$("subActions").innerHTML='<div class="notice warning"><h2>PUNTO GLORIA TOTAL</h2><p>El jugador debe lanzar de espaldas desde la línea de dobles. Si convierte, gana automáticamente. Si falla, pierde 5 puntos y la posesión.</p></div><button class="btn full" id="gloryMade">CONVIRTIÓ</button><button class="btn danger full" id="gloryMiss" style="margin-top:8px">FALLÓ</button>'; $("gloryMade").onclick=()=>{$("subActions").classList.add("hidden");game.scores[i]=21;game.finished=true;pendingWinner=i;log(pname(i)+" convierte Gloria Total y gana");afterAction()};$("gloryMiss").onclick=()=>{$("subActions").classList.add("hidden");game.scores[i]=Math.max(0,game.scores[i]-5);setTurn(1-i);log(pname(i)+" falla Gloria Total: −5 y pierde posesión");announce("GLORIA TOTAL FALLADO",pname(i)+" pierde 5 puntos y la posesión. "+pname(game.turn)+" reinicia desde el punto fijo por 1 punto.");afterAction()};});
 $("undoBtn").addEventListener("click",()=>{if(!undoStack.length)return;const old=JSON.parse(undoStack.pop());game=old.game;history=old.history;pendingWinner=null;game.finished=false;announce("ACCIÓN DESHECHA","Se restauró el estado anterior del partido.");update()});
-$("finishBtn").addEventListener("click",()=>{if(!game.finished||pendingWinner===null){announce("PARTIDO NO TERMINADO","Solo se puede finalizar cuando un jugador gana al llegar exactamente a 21 o convierte Gloria Total.","warning");return}const m=game.match;$("finalSummary").innerHTML='<div class="score-grid"><div class="score-card"><div class="player-name">'+esc(pname(0))+'</div><div class="score">'+game.scores[0]+'</div></div><div class="score-card"><div class="player-name">'+esc(pname(1))+'</div><div class="score">'+game.scores[1]+'</div></div></div><div class="notice success"><h2>GANADOR</h2><p>'+esc(pname(pendingWinner))+'</p></div><p class="sub">'+esc(m.stage==="group"?"Grupo "+m.group_name:m.stage==="final"?"Final":"Semifinal")+'</p>';screen("finishScreen")});
+$("finishBtn").addEventListener("click",()=>{if(!game.finished||pendingWinner===null){announce("PARTIDO NO TERMINADO","Solo se puede finalizar cuando un jugador gana al llegar exactamente a 21 o convierte Gloria Total.","warning");return}$("finalSummary").innerHTML='<div class="score-grid"><div class="score-card"><div class="player-name">'+esc(pname(0))+'</div><div class="score">'+game.scores[0]+'</div></div><div class="score-card"><div class="player-name">'+esc(pname(1))+'</div><div class="score">'+game.scores[1]+'</div></div></div><div class="notice success"><h2>GANADOR</h2><p>'+esc(pname(pendingWinner))+'</p></div><p class="sub">'+"Partido independiente · resultado final"+'</p>';screen("finishScreen")});
 $("resumeBtn").addEventListener("click",()=>screen("gameScreen"));
-$("confirmFinishBtn").addEventListener("click",async()=>{if(!game.finished||pendingWinner===null)return;const m=game.match;const {error}=await db.from("matches").update({score1:game.scores[0],score2:game.scores[1],status:"played"}).eq("id",m.id);if(error){alert("No se pudo guardar: "+error.message);return}localStorage.removeItem(STORE);alert("Resultado guardado. Ya está disponible en la página del torneo.");await loadMatches();screen("selectScreen")});
+$("confirmFinishBtn").addEventListener("click",()=>{
+ if(!game?.finished||pendingWinner===null)return;
+ localStorage.removeItem(STORE);alert("Partido cerrado. El resultado no se publicó ni se envió a ningún servicio.");
+ game=null;history=[];undoStack=[];pendingWinner=null;$("localName").value="";$("visitorName").value="";screen("setupScreen");
+});
 $("undoBtn").disabled=true;
-(async()=>{try{const {data}=await db.auth.getSession();if(data.session?.user?.id===ADMIN_UID){user=data.session.user;await loadMatches();screen("selectScreen")}else $("connection").textContent="SIN SESIÓN"}catch(e){$("connection").textContent="SIN CONEXIÓN";console.error(e)}})();
+(function restoreLocalGame(){
+ try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");
+ if(saved?.game&&!saved.game.finished&&confirm("Hay un partido sin terminar guardado en este celular. ¿Querés retomarlo?")){
+ game=saved.game;history=saved.history||[];undoStack=saved.undoStack||[];pendingWinner=null;screen("gameScreen");update();if(game.scores.some(s=>s===20))matchPointCheck();
+ }else if(saved?.game&&!saved.game.finished)localStorage.removeItem(STORE);
+ }catch(e){localStorage.removeItem(STORE)}
+})();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script>
 </body>
