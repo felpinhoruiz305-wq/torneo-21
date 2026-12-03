@@ -1207,6 +1207,7 @@ async function addPlayer() {
   const crestFile=document.getElementById("playerCrest").files?.[0];
 
   if(!name || !club_name) return setPlayerAdminMessage("Completá el nombre del jugador y el club.",true);
+  if(matches.some(m=>m.stage==="group")) return setPlayerAdminMessage("El fixture de grupos ya fue generado. No se pueden agregar jugadores sin regenerarlo.",true);
   if(players.length>=8) return setPlayerAdminMessage("El torneo ya tiene ocho jugadores activos.",true);
   if(groupPlayers(group_name).length>=4) return setPlayerAdminMessage(`El Grupo ${group_name} ya tiene cuatro jugadores activos.`,true);
   if(crestFile && !validateCrestFile(crestFile)) return setPlayerAdminMessage("El escudo debe ser PNG, JPG o WebP y pesar como máximo 2 MB.",true);
@@ -1266,6 +1267,7 @@ async function savePlayer(id) {
   const crestFile=document.getElementById("editPlayerCrest_"+id).files?.[0];
 
   if(!name || !club_name) return alert("Completá el nombre del jugador y el club.");
+  if(group_name!==player.group_name && matches.some(m=>m.stage==="group")) return alert("No se puede cambiar el grupo después de generar el fixture. Podés editar el nombre, club y escudo.");
   if(group_name!==player.group_name && groupPlayers(group_name).length>=4) return alert(`El Grupo ${group_name} ya tiene cuatro jugadores activos.`);
   if(crestFile && !validateCrestFile(crestFile)) return alert("El escudo debe ser PNG, JPG o WebP y pesar como máximo 2 MB.");
 
