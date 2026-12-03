@@ -103,5 +103,6 @@ $("confirmFinishBtn").addEventListener("click",async()=>{if(!game.finished||pend
 $("undoBtn").disabled=true;
 (async()=>{try{const {data}=await db.auth.getSession();if(data.session?.user?.id===ADMIN_UID){user=data.session.user;await loadMatches();screen("selectScreen")}else $("connection").textContent="SIN SESIÓN"}catch(e){$("connection").textContent="SIN CONEXIÓN";console.error(e)}})();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script>
 </body>
 </html>
