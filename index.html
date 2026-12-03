@@ -490,12 +490,16 @@ footer,footer div,footer strong{color:#FFFFFF}
           <div id="adminRegistrations"><p class="empty">Cargando solicitudes...</p></div>
         </div>
         <div class="panel">
-          <h3>JUGADORES</h3>
+          <h3>JUGADORES, CLUBES Y ESCUDOS</h3>
+          <p class="muted" style="font-size:12px;line-height:1.7;margin-bottom:14px">Cargá cada participante con su club y escudo. El club queda asociado al jugador para mostrar su identidad en fixture, posiciones y estadísticas.</p>
           <div class="form-grid">
-            <div class="field"><label>NOMBRE DEL JUGADOR</label><input id="playerName" placeholder="Nombre y apellido"></div>
+            <div class="field"><label>NOMBRE Y APELLIDO</label><input id="playerName" maxlength="80" placeholder="Nombre del jugador"></div>
+            <div class="field"><label>CLUB QUE REPRESENTA</label><input id="playerClub" maxlength="80" placeholder="Nombre del club"></div>
             <div class="field"><label>GRUPO</label><select id="playerGroup"><option value="A">Grupo A</option><option value="B">Grupo B</option></select></div>
+            <div class="field"><label>ESCUDO DEL CLUB · OPCIONAL · PNG/JPG/WEBP · MÁX. 2 MB</label><input id="playerCrest" type="file" accept="image/png,image/jpeg,image/webp"></div>
           </div>
-          <button class="action" onclick="addPlayer()">AGREGAR JUGADOR</button>
+          <button class="action" onclick="addPlayer()">AGREGAR JUGADOR Y CLUB</button>
+          <p id="playerAdminMessage" class="notice hidden" role="status"></p>
           <div id="adminPlayers"></div>
         </div>
 
@@ -1168,20 +1172,62 @@ async function rejectRegistration(id) {
    ADMINISTRACIÓN DE JUGADORES
    ===================================================== */
 
+function validateCrestFile(file) {
+  if(!file) return true;
+  return ["image/png","image/jpeg","image/webp"].includes(file.type) && file.size<=2*1024*1024;
+}
+
+async function uploadAdminCrest(file) {
+  if(!file) return null;
+  if(!validateCrestFile(file)) throw new Error("El escudo debe ser PNG, JPG o WebP y pesar como máximo 2 MB.");
+  const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+  const filePath=`admin/${crypto.randomUUID()}.${extension}`;
+  const {error}=await db.storage.from("club-crests").upload(filePath,file,{
+    cacheControl:"3600",upsert:false,contentType:file.type
+  });
+  if(error) throw error;
+  const {data}=db.storage.from("club-crests").getPublicUrl(filePath);
+  return data.publicUrl;
+}
+
+function setPlayerAdminMessage(message,isError=false) {
+  const el=document.getElementById("playerAdminMessage");
+  if(!el) return;
+  el.textContent=message;
+  el.classList.remove("hidden");
+  el.classList.toggle("error",isError);
+}
+
 async function addPlayer() {
   if(!isAdmin()) return alert("No autorizado.");
 
   const name=document.getElementById("playerName").value.trim();
+  const club_name=document.getElementById("playerClub").value.trim();
   const group_name=document.getElementById("playerGroup").value;
+  const crestFile=document.getElementById("playerCrest").files?.[0];
 
-  if(!name) return alert("Ingresá el nombre del jugador.");
-  if(groupPlayers(group_name).length>=4) return alert("Ese grupo ya tiene cuatro jugadores.");
+  if(!name || !club_name) return setPlayerAdminMessage("Completá el nombre del jugador y el club.",true);
+  if(players.length>=8) return setPlayerAdminMessage("El torneo ya tiene ocho jugadores activos.",true);
+  if(groupPlayers(group_name).length>=4) return setPlayerAdminMessage(`El Grupo ${group_name} ya tiene cuatro jugadores activos.`,true);
+  if(crestFile && !validateCrestFile(crestFile)) return setPlayerAdminMessage("El escudo debe ser PNG, JPG o WebP y pesar como máximo 2 MB.",true);
 
-  const {error}=await db.from("players").insert({name,group_name,active:true});
-  if(error) return notifyError(error);
-
-  document.getElementById("playerName").value="";
-  await loadData();
+  const button=document.querySelector('button[onclick="addPlayer()"]');
+  if(button) button.disabled=true;
+  setPlayerAdminMessage("Guardando jugador, club y escudo...");
+  try {
+    const crest_url=crestFile ? await uploadAdminCrest(crestFile) : null;
+    const {error}=await db.from("players").insert({name,club_name,crest_url,group_name,active:true});
+    if(error) throw error;
+    document.getElementById("playerName").value="";
+    document.getElementById("playerClub").value="";
+    document.getElementById("playerCrest").value="";
+    setPlayerAdminMessage("Jugador y club agregados correctamente.");
+    await loadData();
+  } catch(error) {
+    setPlayerAdminMessage(error.message || "No se pudo agregar el jugador.",true);
+  } finally {
+    if(button) button.disabled=false;
+  }
 }
 
 function renderAdminPlayers() {
@@ -1190,17 +1236,53 @@ function renderAdminPlayers() {
 
   target.innerHTML=players.length
     ? players.map(p=>`
-      <div class="match">
-        <div class="match-players" style="text-align:left">${playerDisplay(p.id)}</div>
-        <span class="match-info">GRUPO ${p.group_name}</span>
-        <button class="action danger" onclick="deactivatePlayer('${p.id}')">DESACTIVAR</button>
+      <div class="registration-item" style="padding:18px 0">
+        <div class="preview">
+          ${p.crest_url ? `<img src="${escapeHTML(p.crest_url)}" alt="Escudo de ${escapeHTML(p.club_name || "club")}">` : '<span class="club-mark" style="width:58px;height:58px"></span>'}
+          <div><strong>${escapeHTML(p.name)}</strong><p class="muted" style="font-size:11px">${escapeHTML(p.club_name || "Club sin asignar")} · Grupo ${escapeHTML(p.group_name || "—")}</p></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>NOMBRE DEL JUGADOR</label><input id="editPlayerName_${p.id}" maxlength="80" value="${escapeHTML(p.name)}"></div>
+          <div class="field"><label>CLUB</label><input id="editPlayerClub_${p.id}" maxlength="80" value="${escapeHTML(p.club_name || "")}"></div>
+          <div class="field"><label>GRUPO</label><select id="editPlayerGroup_${p.id}">
+            <option value="A" ${p.group_name==="A"?"selected":""}>Grupo A</option>
+            <option value="B" ${p.group_name==="B"?"selected":""}>Grupo B</option>
+          </select></div>
+          <div class="field"><label>REEMPLAZAR ESCUDO · OPCIONAL</label><input id="editPlayerCrest_${p.id}" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        </div>
+        <button class="action" onclick="savePlayer('${p.id}')">GUARDAR CAMBIOS</button>
+        <button class="action danger" onclick="deactivatePlayer('${p.id}')">QUITAR JUGADOR</button>
       </div>`).join("")
-    : '<p class="empty">Todavía no hay jugadores.</p>';
+    : '<p class="empty">Todavía no hay jugadores activos.</p>';
+}
+
+async function savePlayer(id) {
+  if(!isAdmin()) return alert("No autorizado.");
+  const player=players.find(p=>p.id===id);
+  if(!player) return;
+  const name=document.getElementById("editPlayerName_"+id).value.trim();
+  const club_name=document.getElementById("editPlayerClub_"+id).value.trim();
+  const group_name=document.getElementById("editPlayerGroup_"+id).value;
+  const crestFile=document.getElementById("editPlayerCrest_"+id).files?.[0];
+
+  if(!name || !club_name) return alert("Completá el nombre del jugador y el club.");
+  if(group_name!==player.group_name && groupPlayers(group_name).length>=4) return alert(`El Grupo ${group_name} ya tiene cuatro jugadores activos.`);
+  if(crestFile && !validateCrestFile(crestFile)) return alert("El escudo debe ser PNG, JPG o WebP y pesar como máximo 2 MB.");
+
+  try {
+    const crest_url=crestFile ? await uploadAdminCrest(crestFile) : player.crest_url;
+    const {error}=await db.from("players").update({name,club_name,crest_url,group_name}).eq("id",id);
+    if(error) throw error;
+    await loadData();
+    alert("Datos del jugador, club y escudo actualizados.");
+  } catch(error) {
+    notifyError(error);
+  }
 }
 
 async function deactivatePlayer(id) {
   if(!isAdmin()) return;
-  if(!confirm("¿Desactivar este jugador?")) return;
+  if(!confirm("¿Quitar este jugador de la lista activa? Sus partidos y resultados históricos se conservan.")) return;
 
   const {error}=await db.from("players").update({active:false}).eq("id",id);
   if(error) return notifyError(error);
