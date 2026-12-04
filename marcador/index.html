@@ -54,7 +54,6 @@ function saveMatch(){localStorage.setItem(MATCH_KEY,JSON.stringify({match}))}
 function renderMatch(){if(!match)return;[0,1].forEach(i=>{$("matchName"+i).textContent=match.names[i];$("crest"+i).src=match.logos[i]||blankLogo;$("score"+i).textContent=match.scores[i]});saveMatch()}
 function changeScore(i,delta){if(!match)return;match.scores[i]=Math.max(0,match.scores[i]+delta);renderMatch();if(navigator.vibrate)navigator.vibrate(12)}
 [0,1].forEach(i=>{$("plus"+i).onclick=()=>changeScore(i,1);$("minus"+i).onclick=()=>changeScore(i,-1)});
-$("undo").onclick=()=>{if(!undoStack.length)return;match.scores=undoStack.pop();renderMatch()};
 $("reset").onclick=()=>{if(!confirm("¿Poner el marcador en 0 a 0?"))return;match.scores=[0,0];renderMatch()};
 $("newMatch").onclick=()=>{if(!confirm("¿Terminar este partido y volver a elegir equipos?"))return;localStorage.removeItem(MATCH_KEY);match=null;show("setup");renderSetup()};
 $("back").onclick=()=>{show("setup");renderSetup()};
