@@ -1,112 +1,64 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A192B">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Marcador 21 · Asistente arbitral</title>
-<link rel="manifest" href="./manifest.json">
-
-
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081625"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Marcador · Bariloche 21</title><link rel="manifest" href="./manifest.json">
 <style>
-:root{color-scheme:dark;--bg:#081625;--surface:#10243a;--surface2:#172f49;--line:#29435d;--cream:#f5f1e8;--muted:#a7b6c6;--orange:#ff8126;--orange2:#ffac65;--red:#d85b52;--green:#6fba83}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0d2034,#081625 65%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
-header{height:64px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#081625;position:sticky;top:0;z-index:5}.brand{font-weight:950;letter-spacing:1px}.brand b{color:var(--orange)}.small{font-size:11px;color:var(--muted);letter-spacing:1px}
-main{max-width:620px;margin:auto;padding:16px 14px 34px}.screen{display:none}.screen.active{display:block}.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}.heading{font-size:28px;font-weight:950;line-height:1;margin:8px 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.5}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:1px}.field input,.field select{width:100%;padding:14px;border-radius:9px;border:1px solid var(--line);background:#071727;color:var(--cream);font-size:16px}.btn{border:0;border-radius:10px;padding:14px 16px;font-weight:900;background:var(--orange);color:#101d2a;min-height:48px}.btn.secondary{background:var(--surface2);border:1px solid var(--line);color:var(--cream)}.btn.danger{background:#71332f;color:#fff}.btn:disabled{opacity:.4}.full{width:100%}.match-option{width:100%;text-align:left;margin:7px 0;background:var(--surface2);border:1px solid var(--line);color:var(--cream);padding:14px;border-radius:10px}.match-option strong{display:block}.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.score-card{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:15px 8px;text-align:center;min-width:0}.score-card.active-turn{border:2px solid var(--orange);box-shadow:0 0 0 2px #ff812622}.player-name{font-size:12px;font-weight:900;min-height:32px;display:flex;align-items:center;justify-content:center}.score{font-size:64px;line-height:1.1;font-weight:950;color:var(--orange);font-variant-numeric:tabular-nums}.score-card:nth-child(2) .score{color:var(--cream)}.turn{border-radius:10px;background:#203b56;padding:12px;text-align:center;margin:12px 0}.turn strong{color:var(--orange2);display:block;font-size:14px}.turn span{font-size:12px;color:#dce5ec}.notice{border-radius:12px;padding:14px;margin:12px 0;background:#203b56;border-left:4px solid var(--orange)}.notice.warning{background:#422b1c;border-color:#ffac65}.notice.success{background:#173b2a;border-color:var(--green)}.notice h2{font-size:20px;margin:0 0 7px;color:var(--orange2)}.notice p{font-size:13px;line-height:1.5;margin:4px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions .btn{min-height:62px}.actions .btn span{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:3px}.actions .wide{grid-column:1/-1}.section-label{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:900;margin:18px 0 9px}.history{max-height:190px;overflow:auto}.history-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.history-row span:last-child{color:var(--muted);text-align:right}.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{border:1px solid var(--line);border-radius:30px;padding:6px 9px;color:var(--muted);font-size:10px;font-weight:900}.hidden{display:none!important}.login-brand{text-align:center;padding:25px 0 10px}.login-brand .heading{font-size:34px}.footer-actions{display:flex;gap:8px}.footer-actions>*{flex:1}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
-@media(max-width:360px){.score{font-size:54px}.panel{padding:12px}.actions{gap:7px}.actions .btn{padding:11px 8px;font-size:12px}}
-</style>
-</head>
-<body>
-<header><div class="brand">MARCADOR <b>21</b></div><div class="small">MODO ÁRBITRO · INDEPENDIENTE</div></header>
+:root{color-scheme:dark;--bg:#081625;--panel:#10243a;--panel2:#172f49;--line:#29435d;--white:#f5f1e8;--muted:#a7b6c6;--orange:#ff8126}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:linear-gradient(155deg,#102943,#081625 68%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{touch-action:manipulation;cursor:pointer}
+header{height:66px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;background:#081625;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px;height:42px;object-fit:contain;border-radius:50%}.brand strong{font-size:15px;letter-spacing:1.4px}.brand strong span{color:var(--orange)}.tag{font-size:9px;letter-spacing:1px;color:var(--muted)}
+main{max-width:620px;margin:auto;padding:16px 13px 30px}.screen{display:none}.screen.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.title{font-size:25px;font-weight:950;line-height:1.05;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.5}.label{font-size:11px;font-weight:900;letter-spacing:1.2px;color:var(--muted);margin:18px 0 8px}.btn{border:0;border-radius:10px;min-height:48px;padding:12px 15px;background:var(--orange);color:#101d2a;font-weight:950}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--white)}.btn.danger{background:#69312e;color:white}.full{width:100%}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:11px;color:var(--muted);font-weight:900;letter-spacing:1px}.field input{width:100%;border:1px solid var(--line);border-radius:9px;padding:13px;background:#071727;color:white;font-size:16px}.team-select{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team-choice{border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:12px;color:white;text-align:center;min-width:0}.team-choice img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 8px}.team-choice strong{font-size:13px;display:block;overflow-wrap:anywhere}.team-choice.selected{border:2px solid var(--orange)}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 9px;text-align:center;min-width:0}.crest{width:76px;height:76px;object-fit:contain;margin:2px auto 8px;display:block}.team-name{font-size:13px;font-weight:950;min-height:35px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}.score{font-size:clamp(62px,18vw,92px);font-weight:950;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--orange);margin:5px 0 12px}.score-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.score-controls button{height:62px;border-radius:11px;font-size:29px;font-weight:950;border:0}.plus{background:var(--orange);color:#102033}.minus{background:var(--panel2);color:white;border:1px solid var(--line)!important}.match-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 9px}.small-actions{display:flex;gap:8px;margin-top:12px}.small-actions button{flex:1}.team-list{display:grid;gap:8px}.team-item{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px}.team-item img{width:42px;height:42px;object-fit:contain}.team-item strong{flex:1;font-size:13px;overflow-wrap:anywhere}.team-item button{padding:8px 10px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.empty{padding:15px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:360px){.crest{width:60px;height:60px}.score{font-size:58px}.team-card{padding:10px 7px}.score-controls button{height:56px}}
+</style></head><body>
+<header><div class="brand"><img src="../image%20(10).png" alt="Logo Bariloche 21"><strong>BARILOCHE <span>21</span></strong></div><div class="tag">MARCADOR RÁPIDO</div></header>
 <main>
-<section id="setupScreen" class="screen active">
- <div class="login-brand"><div class="heading">NUEVO <span style="color:var(--orange)">PARTIDO</span></div><p class="sub">Marcador y asistente arbitral para cualquier partido de 21.</p></div>
- <div class="panel">
-  <div class="field"><label>LOCAL</label><input id="localName" type="text" maxlength="32" placeholder="Nombre del jugador local" autocomplete="off"></div>
-  <div class="field"><label>VISITANTE</label><input id="visitorName" type="text" maxlength="32" placeholder="Nombre del jugador visitante" autocomplete="off"></div>
-  <button class="btn full" id="startBtn">INICIAR PARTIDO</button>
-  <p class="hint">No se conecta a ningún torneo ni publica resultados.</p>
- </div>
-</section>
-<section id="gameScreen" class="screen">
- <div class="topline"><button class="btn secondary" id="backBtn">← INICIO</button><span class="pill">PARTIDO LIBRE</span></div>
- <div class="score-grid panel">
-  <div class="score-card" id="card0"><div class="player-name" id="name0">JUGADOR A</div><div class="score" id="score0">0</div><div class="small">PUNTOS</div></div>
-  <div class="score-card" id="card1"><div class="player-name" id="name1">JUGADOR B</div><div class="score" id="score1">0</div><div class="small">PUNTOS</div></div>
- </div>
- <div id="refNotice" class="notice"><h2>INDICACIONES DEL ÁRBITRO</h2><p id="refText">Seleccioná el primer lanzamiento.</p></div>
- <div class="turn"><strong id="turnTitle">TURNO: —</strong><span id="turnDetail">Posición: punto fijo · Valor: 1 punto</span></div>
- <div class="section-label">REGISTRAR ACCIÓN</div>
- <div id="actionButtons" class="actions">
-  <button class="btn" id="madeBtn">ACIERTO<span id="madeValue">+1 punto</span></button>
-  <button class="btn secondary" id="missBtn">FALLÓ CON ARO<span>Posible rebote rival</span></button>
-  <button class="btn secondary" id="airballBtn">AIRBALL<span>−2 puntos y cambia posesión</span></button>
-  <button class="btn secondary" id="reboundBtn">TIRO DE REBOTE<span>Después de una captura válida</span></button>
-  <button class="btn secondary wide" id="gloryBtn">PUNTO GLORIA TOTAL<span>Acción especial si está habilitada</span></button>
- </div>
- <div id="subActions" class="panel hidden"></div>
- <div class="section-label">REGISTRO DEL PARTIDO</div><div class="panel history" id="history"><p class="sub">Todavía no hay acciones.</p></div>
- <div class="footer-actions"><button class="btn secondary" id="undoBtn" disabled>DESHACER</button><button class="btn danger" id="finishBtn">FINALIZAR</button></div>
- <p class="hint">Partido independiente. El resultado no se envía ni se publica en ninguna página.</p>
-</section>
-<section id="finishScreen" class="screen">
- <div class="login-brand"><div class="heading">PARTIDO <span style="color:var(--orange)">FINALIZADO</span></div><p class="sub">Revisá el resultado antes de publicarlo.</p></div>
- <div class="panel" id="finalSummary"></div>
- <button class="btn full" id="confirmFinishBtn">CERRAR PARTIDO</button>
- <button class="btn secondary full" id="resumeBtn" style="margin-top:9px">VOLVER AL MARCADOR</button>
-</section>
-</main>
+<section id="setup" class="screen active">
+<div class="title">ELEGÍ LOS EQUIPOS</div><p class="muted">Seleccioná dos equipos guardados o agregá uno nuevo con su escudo.</p>
+<div class="label">LOCAL</div><div id="localChoices" class="team-select"></div>
+<div class="label">VISITANTE</div><div id="visitorChoices" class="team-select"></div>
+<button id="start" class="btn full" style="margin-top:16px" disabled>INICIAR MARCADOR</button>
+<div class="panel"><div class="match-head"><strong>ADMINISTRAR EQUIPOS</strong><span class="pill" id="teamCount">0 equipos</span></div>
+<div class="field"><label>NOMBRE DEL EQUIPO</label><input id="teamName" maxlength="32" placeholder="Ej. Club Andino"></div>
+<div class="field"><label>ESCUDO (PNG, JPG O WEBP)</label><input id="teamLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<button id="addTeam" class="btn secondary full">+ GUARDAR EQUIPO</button><div id="teamList" class="team-list" style="margin-top:12px"></div>
+<p class="hint">Los equipos y escudos quedan guardados únicamente en este celular. No se suben a internet y funcionan sin conexión.</p></div></section>
+<section id="match" class="screen">
+<div class="match-head"><button id="back" class="btn secondary">← EQUIPOS</button><span class="pill">PARTIDO EN JUEGO</span></div>
+<div class="scoreboard panel">
+<div class="team-card"><img id="crest0" class="crest" alt=""><div id="matchName0" class="team-name"></div><div id="score0" class="score">0</div><div class="score-controls"><button class="plus" id="plus0" aria-label="Sumar punto al local">+</button><button class="minus" id="minus0" aria-label="Restar punto al local">−</button></div></div>
+<div class="team-card"><img id="crest1" class="crest" alt=""><div id="matchName1" class="team-name"></div><div id="score1" class="score">0</div><div class="score-controls"><button class="plus" id="plus1" aria-label="Sumar punto al visitante">+</button><button class="minus" id="minus1" aria-label="Restar punto al visitante">−</button></div></div>
+</div>
+<div class="small-actions"><button id="undo" class="btn secondary" disabled>DESHACER</button><button id="reset" class="btn secondary">REINICIAR</button><button id="newMatch" class="btn danger">NUEVO</button></div>
+<p class="hint">Cada toque suma o resta un punto. El resultado se guarda automáticamente en este dispositivo.</p>
+</section></main>
 <script>
-const $=id=>document.getElementById(id);
-let game=null,history=[],undoStack=[],pendingWinner=null;
-const STORE="marcador21-independent-game-v1";
-function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function pname(i){return game.names[i]||(i===0?"LOCAL":"VISITANTE")}
-function announce(title,body,type=""){const box=$("refNotice");box.className="notice "+type; $("refText").innerHTML="<strong>"+esc(title)+"</strong><br>"+esc(body); if(type==="warning"&&navigator.vibrate)navigator.vibrate([180,80,180]);}
-function say(text){try{if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-AR";u.rate=.92;speechSynthesis.speak(u)}}catch(e){}}
-function persist(){localStorage.setItem(STORE,JSON.stringify({game,history,undoStack}))}
-function snapshot(){undoStack.push(JSON.stringify({game,history}));if(undoStack.length>50)undoStack.shift()}
-function log(text){history.unshift({text,score:game.scores.join(" - ")});persist()}
-function setTurn(i,first=false){game.turn=i;game.streak=0;game.position="fixed";game.shotValue=1;game.pendingRebound=false;game.reboundShooter=null;game.rebounder=null;if(!first)announce("CAMBIO DE POSESIÓN",pname(i)+" reinicia desde el punto fijo. Su lanzamiento vale 1 punto.");}
-function matchPointCheck(){for(let i=0;i<2;i++){if(game.scores[i]===20){const msg=pname(i)+" está en MATCH POINT. Debe llegar exactamente a 21. El próximo lanzamiento conserva el valor que corresponda según la secuencia reglamentaria; si supera 21, baja a 15 y pierde la posesión.";announce("MATCH POINT",msg,"warning");say("Match point para "+pname(i)+". Debe llegar exactamente a veintiuno. Se mantiene el valor reglamentario del lanzamiento.");return}}}
-function gloryEligible(i){const opponent=1-i;return !game.gloryUsed[i]&&game.scores[opponent]>=15&&game.scores[opponent]-game.scores[i]>=10}
-function update(){if(!game)return;$("name0").textContent=pname(0);$("name1").textContent=pname(1);$("score0").textContent=game.scores[0];$("score1").textContent=game.scores[1];$("card0").classList.toggle("active-turn",game.turn===0);$("card1").classList.toggle("active-turn",game.turn===1);$("turnTitle").textContent="TURNO: "+pname(game.turn).toUpperCase();$("turnDetail").textContent="Posición: "+(game.position==="fixed"?"punto fijo":game.position==="rebound"?"lugar exacto de captura":"1,5 m detrás del punto fijo")+" · Valor: "+game.shotValue+" punto(s)";$("madeValue").textContent="+"+game.shotValue+" punto(s)";$("gloryBtn").disabled=!gloryEligible(game.turn);$("reboundBtn").disabled=game.position!=="rebound";$("undoBtn").disabled=!undoStack.length;$("history").innerHTML=history.length?history.map(h=>'<div class="history-row"><span>'+esc(h.text)+'</span><span>'+esc(h.score)+'</span></div>').join(""):'<p class="sub">Todavía no hay acciones.</p>';persist();}
-function startMatch(){
- const local=$("localName").value.trim()||"LOCAL";
- const visitor=$("visitorName").value.trim()||"VISITANTE";
- game={names:[local,visitor],scores:[0,0],turn:0,streak:0,position:"fixed",shotValue:1,pendingRebound:false,reboundShooter:null,rebounder:null,gloryUsed:[false,false],finished:false};
- history=[];undoStack=[];pendingWinner=null;
- announce("INICIO DEL PARTIDO",pname(0)+" comienza desde el punto fijo con un lanzamiento de 1 punto.");
- log("Inicio · comienza "+pname(0));screen("gameScreen");update();
+const $=id=>document.getElementById(id),TEAM_KEY="b21-score-teams-v1",MATCH_KEY="b21-score-match-v1";
+const blankLogo="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23172f49' stroke='%23ff8126' stroke-width='4'/%3E%3Cpath d='M50 9v82M9 50h82M18 18q32 32 64 64M82 18Q50 50 18 82' fill='none' stroke='%23ff8126' stroke-width='3'/%3E%3C/svg%3E";
+let teams=loadTeams(),selection=[null,null],match=null,undoStack=[];
+function loadTeams(){try{return JSON.parse(localStorage.getItem(TEAM_KEY)||"[]")}catch(e){return[]}}
+function saveTeams(){localStorage.setItem(TEAM_KEY,JSON.stringify(teams))}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderSetup(){
+$("teamCount").textContent=teams.length+" equipos";
+[0,1].forEach(slot=>{const target=$(slot===0?"localChoices":"visitorChoices");target.innerHTML="";if(!teams.length){target.innerHTML='<div class="empty" style="grid-column:1/-1">Agregá equipos abajo para empezar.</div>';return}
+teams.forEach(t=>{const b=document.createElement("button");b.className="team-choice"+(selection[slot]===t.id?" selected":"");b.innerHTML='<img src="'+(t.logo||blankLogo)+'" alt=""><strong>'+safe(t.name)+'</strong>';b.onclick=()=>{selection[slot]=t.id;renderSetup()};target.appendChild(b)})});
+$("start").disabled=!selection[0]||!selection[1]||selection[0]===selection[1];
+$("teamList").innerHTML=teams.length?teams.map(t=>'<div class="team-item"><img src="'+(t.logo||blankLogo)+'" alt=""><strong>'+safe(t.name)+'</strong><button class="btn secondary" data-delete="'+t.id+'">BORRAR</button></div>').join(""):'<div class="empty">Todavía no hay equipos guardados.</div>';
+document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{const id=b.dataset.delete;if(!confirm("¿Borrar este equipo del catálogo?"))return;teams=teams.filter(t=>t.id!==id);if(selection.includes(id))selection=selection.map(x=>x===id?null:x);saveTeams();renderSetup()});
 }
-$("startBtn").addEventListener("click",startMatch);
-function afterAction(){if(game.scores.some(s=>s===21)){const w=game.scores[0]===21?0:1;game.finished=true;pendingWinner=w;announce("PARTIDO TERMINADO",pname(w)+" llegó exactamente a 21 puntos y ganó.","success");say("Partido terminado. Ganador "+pname(w));}else matchPointCheck();update();}
-function addScore(i,points,label){const next=game.scores[i]+points;if(next===21){game.scores[i]=21;log(pname(i)+": "+label+" (+"+points+")");afterAction();return}if(next>21){game.scores[i]=15;log(pname(i)+": superó 21, baja a 15 y pierde la posesión");setTurn(1-i);announce("PUNTUACIÓN SUPERADA",pname(i)+" superó los 21 puntos. Su marcador baja a 15 y pierde la posesión.");afterAction();return}game.scores[i]=Math.max(0,next);log(pname(i)+": "+label+" (+"+points+")");afterAction();}
-$("madeBtn").addEventListener("click",()=>{if(game.pendingRebound)return; snapshot();const i=game.turn;const value=game.shotValue;addScore(i,value,"Acierto");if(!game.finished){game.streak++;game.position="back";game.shotValue=2;update();}});
-$("missBtn").addEventListener("click",()=>{if(game.pendingRebound)return;snapshot();if(game.position==="rebound"){const originalShooter=1-game.turn;setTurn(originalShooter);log("Tiro de rebote fallado · "+pname(originalShooter)+" toma la posesión y reinicia por 1");announce("TIRO DE REBOTE FALLADO",pname(originalShooter)+" toma la posesión y reinicia desde el punto fijo por 1 punto.");update();return}game.pendingRebound=true;game.reboundShooter=game.turn;game.rebounder=1-game.turn;$("subActions").classList.remove("hidden");$("subActions").innerHTML='<strong>EL TIRO TOCÓ EL ARO Y FALLÓ</strong><p class="sub">El rival puede capturar la pelota después del primer pique y antes del segundo.</p><button class="btn full" id="catchBtn">CAPTURA VÁLIDA DEL REBOTE</button><button class="btn secondary full" id="doubleBounceBtn" style="margin-top:8px">DOS PIQUES SIN CAPTURA</button><button class="btn secondary full" id="earlyTouchBtn" style="margin-top:8px">TOCÓ ANTES DEL PRIMER PIQUE</button><button class="btn secondary full" id="outBtn" style="margin-top:8px">SALIÓ DE LA CANCHA</button>'; $("catchBtn").onclick=()=>{game.pendingRebound=false;game.turn=game.rebounder;game.position="rebound";game.shotValue=1;game.streak=0;$("subActions").classList.add("hidden");announce("REBOTE CAPTURADO","Controlar que la pelota haya sido atrapada entre el primer y segundo pique, con al menos un pie apoyado en el lugar de captura.");log(pname(game.turn)+" captura el rebote");update()};$("doubleBounceBtn").onclick=()=>{game.pendingRebound=false;game.turn=game.reboundShooter;game.position="fixed";game.shotValue=1;game.streak=0;$("subActions").classList.add("hidden");announce("DOS PIQUES","No hubo captura válida. Conserva la posesión "+pname(game.turn)+", que reinicia desde el punto fijo por 1 punto.");log("Dos piques · conserva posesión "+pname(game.turn));update()};$("earlyTouchBtn").onclick=()=>{game.pendingRebound=false;const offender=game.rebounder;game.scores[offender]=Math.max(0,game.scores[offender]-1);game.turn=game.reboundShooter;game.position="fixed";game.shotValue=1;game.streak=0;$("subActions").classList.add("hidden");announce("CONTACTO ANTES DEL PIQUE",pname(offender)+" pierde 1 punto. "+pname(game.turn)+" conserva la posesión y reinicia desde el punto fijo por 1 punto.");log(pname(offender)+" toca antes del pique: −1");afterAction()};$("outBtn").onclick=()=>{game.pendingRebound=false;game.turn=game.reboundShooter;game.position="fixed";game.shotValue=1;game.streak=0;$("subActions").classList.add("hidden");announce("PELOTA FUERA","El lanzamiento tocó el aro y salió. Quien lanzó conserva la posesión y reinicia desde el punto fijo sin penalización.");log("Aro y pelota fuera · conserva "+pname(game.turn));update()};});
-$("airballBtn").addEventListener("click",()=>{snapshot();const i=game.turn;game.scores[i]=Math.max(0,game.scores[i]-2);log(pname(i)+": airball (−2, mínimo 0)");setTurn(1-i);announce("AIRBALL",pname(i)+" no tocó el aro: resta 2 puntos y pierde la posesión. "+pname(game.turn)+" comienza desde el punto fijo por 1 punto.");afterAction()});
-$("reboundBtn").addEventListener("click",()=>{if(game.position!=="rebound"){announce("ACCIÓN NO DISPONIBLE","La captura de rebote se registra después de un tiro que tocó el aro y falló.","warning");return}snapshot();const i=game.turn;game.position="fixed";game.shotValue=1;game.streak=0;announce("TIRO DE REBOTE",pname(i)+" lanza desde el lugar exacto de captura. El lanzamiento vale 1 punto.");$("subActions").classList.remove("hidden");$("subActions").innerHTML='<strong>RESULTADO DEL TIRO DE REBOTE</strong><button class="btn full" id="reboundMade">CONVIRTIÓ · +1</button><button class="btn secondary full" id="reboundMiss">FALLÓ · POSESIÓN RIVAL</button><button class="btn secondary full" id="reboundAir">AIRBALL · −2 Y POSESIÓN RIVAL</button>'; $("reboundMade").onclick=()=>{$("subActions").classList.add("hidden");addScore(i,1,"Tiro de rebote");if(!game.finished){game.turn=i;game.position="fixed";game.shotValue=2;game.streak=1;update()}};$("reboundMiss").onclick=()=>{$("subActions").classList.add("hidden");setTurn(1-i);log("Tiro de rebote fallado · "+pname(game.turn)+" reinicia por 1");announce("REBOTE FALLADO","El rival toma la posesión y reinicia desde el punto fijo por 1 punto.");update()};$("reboundAir").onclick=()=>{$("subActions").classList.add("hidden");game.scores[i]=Math.max(0,game.scores[i]-2);setTurn(1-i);log("Airball en tiro de rebote · −2");announce("AIRBALL EN REBOTE","Resta 2 puntos (mínimo 0) y el rival reinicia desde el punto fijo por 1.");afterAction()};});
-$("gloryBtn").addEventListener("click",()=>{const i=game.turn;if(!gloryEligible(i)){announce("GLORIA TOTAL NO DISPONIBLE","No se cumplen las condiciones o el jugador ya utilizó su intento.","warning");return}snapshot();game.gloryUsed[i]=true;$("subActions").classList.remove("hidden");$("subActions").innerHTML='<div class="notice warning"><h2>PUNTO GLORIA TOTAL</h2><p>El jugador debe lanzar de espaldas desde la línea de dobles. Si convierte, gana automáticamente. Si falla, pierde 5 puntos y la posesión.</p></div><button class="btn full" id="gloryMade">CONVIRTIÓ</button><button class="btn danger full" id="gloryMiss" style="margin-top:8px">FALLÓ</button>'; $("gloryMade").onclick=()=>{$("subActions").classList.add("hidden");game.scores[i]=21;game.finished=true;pendingWinner=i;log(pname(i)+" convierte Gloria Total y gana");afterAction()};$("gloryMiss").onclick=()=>{$("subActions").classList.add("hidden");game.scores[i]=Math.max(0,game.scores[i]-5);setTurn(1-i);log(pname(i)+" falla Gloria Total: −5 y pierde posesión");announce("GLORIA TOTAL FALLADO",pname(i)+" pierde 5 puntos y la posesión. "+pname(game.turn)+" reinicia desde el punto fijo por 1 punto.");afterAction()};});
-$("undoBtn").addEventListener("click",()=>{if(!undoStack.length)return;const old=JSON.parse(undoStack.pop());game=old.game;history=old.history;pendingWinner=null;game.finished=false;announce("ACCIÓN DESHECHA","Se restauró el estado anterior del partido.");update()});
-$("finishBtn").addEventListener("click",()=>{if(!game.finished||pendingWinner===null){announce("PARTIDO NO TERMINADO","Solo se puede finalizar cuando un jugador gana al llegar exactamente a 21 o convierte Gloria Total.","warning");return}$("finalSummary").innerHTML='<div class="score-grid"><div class="score-card"><div class="player-name">'+esc(pname(0))+'</div><div class="score">'+game.scores[0]+'</div></div><div class="score-card"><div class="player-name">'+esc(pname(1))+'</div><div class="score">'+game.scores[1]+'</div></div></div><div class="notice success"><h2>GANADOR</h2><p>'+esc(pname(pendingWinner))+'</p></div><p class="sub">'+"Partido independiente · resultado final"+'</p>';screen("finishScreen")});
-$("resumeBtn").addEventListener("click",()=>screen("gameScreen"));
-$("confirmFinishBtn").addEventListener("click",()=>{
- if(!game?.finished||pendingWinner===null)return;
- localStorage.removeItem(STORE);alert("Partido cerrado. El resultado no se publicó ni se envió a ningún servicio.");
- game=null;history=[];undoStack=[];pendingWinner=null;$("localName").value="";$("visitorName").value="";screen("setupScreen");
-});
-$("undoBtn").disabled=true;
-(function restoreLocalGame(){
- try{const saved=JSON.parse(localStorage.getItem(STORE)||"null");
- if(saved?.game&&!saved.game.finished&&confirm("Hay un partido sin terminar guardado en este celular. ¿Querés retomarlo?")){
- game=saved.game;history=saved.history||[];undoStack=saved.undoStack||[];pendingWinner=null;screen("gameScreen");update();if(game.scores.some(s=>s===20))matchPointCheck();
- }else if(saved?.game&&!saved.game.finished)localStorage.removeItem(STORE);
- }catch(e){localStorage.removeItem(STORE)}
-})();
+async function compressImage(file){if(!file)return "";if(!/^image\/(png|jpeg|webp)$/.test(file.type))throw Error("Formato de imagen no válido.");if(file.size>5*1024*1024)throw Error("El archivo supera los 5 MB.");const src=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});const c=document.createElement("canvas"),scale=Math.min(1,360/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.78)}
+$("addTeam").onclick=async()=>{const name=$("teamName").value.trim(),file=$("teamLogo").files[0];if(!name){alert("Escribí el nombre del equipo.");return}if(teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){alert("Ese equipo ya está guardado.");return}try{const logo=await compressImage(file);teams.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,logo});saveTeams();$("teamName").value="";$("teamLogo").value="";renderSetup()}catch(e){alert(e.message||"No se pudo cargar el escudo.")}};
+$("start").onclick=()=>{const a=teams.find(t=>t.id===selection[0]),b=teams.find(t=>t.id===selection[1]);if(!a||!b)return;match={ids:[a.id,b.id],names:[a.name,b.name],logos:[a.logo||blankLogo,b.logo||blankLogo],scores:[0,0]};undoStack=[];saveMatch();renderMatch();show("match")};
+function saveMatch(){localStorage.setItem(MATCH_KEY,JSON.stringify({match,undoStack}))}
+function renderMatch(){if(!match)return;[0,1].forEach(i=>{$("matchName"+i).textContent=match.names[i];$("crest"+i).src=match.logos[i]||blankLogo;$("score"+i).textContent=match.scores[i]});$("undo").disabled=!undoStack.length;saveMatch()}
+function changeScore(i,delta){if(!match)return;undoStack.push([...match.scores]);if(undoStack.length>60)undoStack.shift();match.scores[i]=Math.max(0,match.scores[i]+delta);renderMatch();if(navigator.vibrate)navigator.vibrate(12)}
+[0,1].forEach(i=>{$("plus"+i).onclick=()=>changeScore(i,1);$("minus"+i).onclick=()=>changeScore(i,-1)});
+$("undo").onclick=()=>{if(!undoStack.length)return;match.scores=undoStack.pop();renderMatch()};
+$("reset").onclick=()=>{if(!confirm("¿Poner el marcador en 0 a 0?"))return;undoStack.push([...match.scores]);match.scores=[0,0];renderMatch()};
+$("newMatch").onclick=()=>{if(!confirm("¿Terminar este partido y volver a elegir equipos?"))return;localStorage.removeItem(MATCH_KEY);match=null;undoStack=[];show("setup");renderSetup()};
+$("back").onclick=()=>{show("setup");renderSetup()};
+(function init(){renderSetup();try{const saved=JSON.parse(localStorage.getItem(MATCH_KEY)||"null");if(saved?.match&&confirm("Hay un marcador guardado. ¿Querés continuar el partido?")){match=saved.match;undoStack=saved.undoStack||[];renderMatch();show("match")}}catch(e){localStorage.removeItem(MATCH_KEY)}})();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script>
-</body>
-</html>
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error))}</script>
+</body></html>
