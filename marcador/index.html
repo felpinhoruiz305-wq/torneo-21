@@ -28,13 +28,13 @@ main{max-width:620px;margin:auto;padding:16px 13px 30px}.screen{display:none}.sc
 <div class="team-card"><img id="crest0" class="crest" alt=""><div id="matchName0" class="team-name"></div><div id="score0" class="score">0</div><div class="score-controls"><button class="plus" id="plus0" aria-label="Sumar punto al local">+</button><button class="minus" id="minus0" aria-label="Restar punto al local">−</button></div></div>
 <div class="team-card"><img id="crest1" class="crest" alt=""><div id="matchName1" class="team-name"></div><div id="score1" class="score">0</div><div class="score-controls"><button class="plus" id="plus1" aria-label="Sumar punto al visitante">+</button><button class="minus" id="minus1" aria-label="Restar punto al visitante">−</button></div></div>
 </div>
-<div class="small-actions"><button id="undo" class="btn secondary" disabled>DESHACER</button><button id="reset" class="btn secondary">REINICIAR</button><button id="newMatch" class="btn danger">NUEVO</button></div>
+<div class="small-actions"><button id="reset" class="btn secondary">REINICIAR</button><button id="newMatch" class="btn danger">NUEVO</button></div>
 <p class="hint">Cada toque suma o resta un punto. El resultado se guarda automáticamente en este dispositivo.</p>
 </section></main>
 <script>
 const $=id=>document.getElementById(id),TEAM_KEY="b21-score-teams-v1",MATCH_KEY="b21-score-match-v1";
 const blankLogo="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23172f49' stroke='%23ff8126' stroke-width='4'/%3E%3Cpath d='M50 9v82M9 50h82M18 18q32 32 64 64M82 18Q50 50 18 82' fill='none' stroke='%23ff8126' stroke-width='3'/%3E%3C/svg%3E";
-let teams=loadTeams(),selection=[null,null],match=null,undoStack=[];
+let teams=loadTeams(),selection=[null,null],match=null;
 function loadTeams(){try{return JSON.parse(localStorage.getItem(TEAM_KEY)||"[]")}catch(e){return[]}}
 function saveTeams(){localStorage.setItem(TEAM_KEY,JSON.stringify(teams))}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
@@ -49,16 +49,16 @@ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{const id=b.
 }
 async function compressImage(file){if(!file)return "";if(!/^image\/(png|jpeg|webp)$/.test(file.type))throw Error("Formato de imagen no válido.");if(file.size>5*1024*1024)throw Error("El archivo supera los 5 MB.");const src=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});const c=document.createElement("canvas"),scale=Math.min(1,360/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.78)}
 $("addTeam").onclick=async()=>{const name=$("teamName").value.trim(),file=$("teamLogo").files[0];if(!name){alert("Escribí el nombre del equipo.");return}if(teams.some(t=>t.name.toLowerCase()===name.toLowerCase())){alert("Ese equipo ya está guardado.");return}try{const logo=await compressImage(file);teams.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,logo});saveTeams();$("teamName").value="";$("teamLogo").value="";renderSetup()}catch(e){alert(e.message||"No se pudo cargar el escudo.")}};
-$("start").onclick=()=>{const a=teams.find(t=>t.id===selection[0]),b=teams.find(t=>t.id===selection[1]);if(!a||!b)return;match={ids:[a.id,b.id],names:[a.name,b.name],logos:[a.logo||blankLogo,b.logo||blankLogo],scores:[0,0]};undoStack=[];saveMatch();renderMatch();show("match")};
-function saveMatch(){localStorage.setItem(MATCH_KEY,JSON.stringify({match,undoStack}))}
-function renderMatch(){if(!match)return;[0,1].forEach(i=>{$("matchName"+i).textContent=match.names[i];$("crest"+i).src=match.logos[i]||blankLogo;$("score"+i).textContent=match.scores[i]});$("undo").disabled=!undoStack.length;saveMatch()}
-function changeScore(i,delta){if(!match)return;undoStack.push([...match.scores]);if(undoStack.length>60)undoStack.shift();match.scores[i]=Math.max(0,match.scores[i]+delta);renderMatch();if(navigator.vibrate)navigator.vibrate(12)}
+$("start").onclick=()=>{const a=teams.find(t=>t.id===selection[0]),b=teams.find(t=>t.id===selection[1]);if(!a||!b)return;match={ids:[a.id,b.id],names:[a.name,b.name],logos:[a.logo||blankLogo,b.logo||blankLogo],scores:[0,0]};saveMatch();renderMatch();show("match")};
+function saveMatch(){localStorage.setItem(MATCH_KEY,JSON.stringify({match}))}
+function renderMatch(){if(!match)return;[0,1].forEach(i=>{$("matchName"+i).textContent=match.names[i];$("crest"+i).src=match.logos[i]||blankLogo;$("score"+i).textContent=match.scores[i]});saveMatch()}
+function changeScore(i,delta){if(!match)return;match.scores[i]=Math.max(0,match.scores[i]+delta);renderMatch();if(navigator.vibrate)navigator.vibrate(12)}
 [0,1].forEach(i=>{$("plus"+i).onclick=()=>changeScore(i,1);$("minus"+i).onclick=()=>changeScore(i,-1)});
 $("undo").onclick=()=>{if(!undoStack.length)return;match.scores=undoStack.pop();renderMatch()};
-$("reset").onclick=()=>{if(!confirm("¿Poner el marcador en 0 a 0?"))return;undoStack.push([...match.scores]);match.scores=[0,0];renderMatch()};
-$("newMatch").onclick=()=>{if(!confirm("¿Terminar este partido y volver a elegir equipos?"))return;localStorage.removeItem(MATCH_KEY);match=null;undoStack=[];show("setup");renderSetup()};
+$("reset").onclick=()=>{if(!confirm("¿Poner el marcador en 0 a 0?"))return;match.scores=[0,0];renderMatch()};
+$("newMatch").onclick=()=>{if(!confirm("¿Terminar este partido y volver a elegir equipos?"))return;localStorage.removeItem(MATCH_KEY);match=null;show("setup");renderSetup()};
 $("back").onclick=()=>{show("setup");renderSetup()};
-(function init(){renderSetup();try{const saved=JSON.parse(localStorage.getItem(MATCH_KEY)||"null");if(saved?.match&&confirm("Hay un marcador guardado. ¿Querés continuar el partido?")){match=saved.match;undoStack=saved.undoStack||[];renderMatch();show("match")}}catch(e){localStorage.removeItem(MATCH_KEY)}})();
+(function init(){renderSetup();try{const saved=JSON.parse(localStorage.getItem(MATCH_KEY)||"null");if(saved?.match&&confirm("Hay un marcador guardado. ¿Querés continuar el partido?")){match=saved.match;renderMatch();show("match")}}catch(e){localStorage.removeItem(MATCH_KEY)}})();
 </script>
 <script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error))}</script>
 </body></html>
