@@ -1,4 +1,4 @@
-const CACHE="marcador21-offline-v4";
+const CACHE="marcador21-offline-v5";
 const CORE=["./","./index.html","./manifest.json","../image%20(10).png"];
 
 self.addEventListener("install",event=>{
